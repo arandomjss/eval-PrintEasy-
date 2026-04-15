@@ -1,0 +1,66 @@
+:root{
+  --muted:#666;
+  --accent:#f2c94c;
+}
+/* Mobile-first layout */
+body{
+  font-family: Inter, system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', Arial;
+  margin:0;
+  padding:12px;
+  background:#fff;
+  color:#111;
+  -webkit-font-smoothing:antialiased;
+}
+.app-root{max-width:420px;margin:0 auto}
+header h1{margin:6px 0 12px 0;font-size:20px;text-align:center;font-weight:700}
+
+/* File list (main content area) */
+.content{display:block}
+.file-list{width:100%;padding-bottom:18px;overflow:auto}
+.file-list ul{list-style:none;padding:0;margin:0}
+.file-list li{padding:12px;border-radius:10px;margin-bottom:10px;border:1px solid #eee;cursor:pointer;background:#fff}
+.file-list li.selected{border-color:#ccc;background:#fafafa}
+.file-row{display:flex;justify-content:space-between;align-items:center}
+.muted{color:var(--muted);font-size:12px}
+.file-meta{font-size:12px;color:var(--muted)}
+
+/* Bottom configuration panel (mobile) */
+.panel{
+  position:fixed;
+  left:50%;
+  transform:translateX(-50%);
+  bottom:0;
+  width:100%;
+  max-width:420px;
+  background:#fff;
+  border-top:1px solid #eee;
+  box-shadow:0 -8px 24px rgba(0,0,0,0.06);
+  padding:12px 16px 18px 16px;
+  border-radius:12px 12px 0 0;
+  max-height:56vh;
+  overflow:auto;
+}
+.panel-hint{font-size:12px;color:var(--muted);text-align:center;margin-bottom:8px}
+.panel .tabs{display:flex;gap:12px;justify-content:center;margin-bottom:8px}
+.tabs button{padding:8px 14px;border-radius:20px;border:1px solid #ddd;background:#fff}
+.tabs button.active{background:#111;color:#fff}
+.panel-title{margin:6px 0 8px 0;text-align:center}
+.control-group label{display:block;margin-bottom:8px}
+.control-group input[type=number]{width:100px;margin-left:8px}
+.warning{margin-top:8px;color:#7a2b2b;background:#fff3f3;padding:8px;border-radius:6px;border:1px solid #f2c6c6}
+.link-btn{margin-left:8px;padding:4px 6px;font-size:12px}
+
+/* Make the file list scrollable and keep space for the fixed panel */
+body, html {height:100%}
+.file-list{max-height:calc(100vh - 220px);overflow:auto}
+.file-list.compact{display:flex;flex-direction:column;justify-content:flex-end}
+
+/* Desktop: keep previous two-column layout */
+@media(min-width:800px){
+  .app-root{max-width:980px}
+  .content{display:flex;gap:12px}
+  .file-list{width:320px;border-right:1px solid #eee;padding-right:12px;max-height:none}
+  .panel{position:relative;transform:none;bottom:auto;left:auto;width:auto;max-width:none;border-radius:6px;padding:8px;box-shadow:none;align-self:flex-start}
+  .panel .tabs{justify-content:flex-start;margin-bottom:12px}
+  header h1{text-align:left;font-size:24px}
+}
